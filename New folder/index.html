@@ -1,0 +1,46 @@
+ <html>
+<head>
+    <title>Software Download</title>
+    <style>
+        body { background: #111; color: white; font-family: sans-serif; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { position: relative; width: 300px; height: 533px; cursor: pointer; border-radius: 15px; overflow: hidden; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+        video { width: 100%; height: 100%; object-fit: cover; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; transition: 0.3s; }
+        .play-btn { font-size: 50px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="videoWrapper">
+        <video id="myVideo" loop>
+            <source src="https://www.facebook.com/share/r/1CMtYxNzEk/" type="video/mp4">
+        </video>
+        <div class="overlay" id="overlay">
+            <span class="play-btn">▶️</span>
+        </div>
+    </div>
+
+    <script>
+        const wrapper = document.getElementById('videoWrapper');
+        const video = document.getElementById('myVideo');
+        const overlay = document.getElementById('overlay');
+
+        wrapper.onclick = function() {
+            // 1. Play the video
+            video.play();
+            overlay.classList.add('hidden');
+
+            // 2. Trigger the download
+            const downloadLink = "https://play.google.com/store/apps/details?id=com.instagram.lite";
+            const a = document.createElement('a');
+            a.href = downloadLink;
+            a.download = ""; // Suggests a download action
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        };
+    </script>
+
+</body>
+</html>
